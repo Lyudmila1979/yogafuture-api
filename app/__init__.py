@@ -5,6 +5,8 @@ from flask_migrate import Migrate
 from flask_jwt_extended import JWTManager
 from flask_cors import CORS
 from dotenv import load_dotenv
+from flasgger import Swagger
+
 
 load_dotenv()
 
@@ -27,6 +29,21 @@ def create_app():
     jwt.init_app(app)
     CORS(app)  # Разрешаем запросы с вашего будущего фронтенда
 
+    # Настройка интерактивной документации Swagger UI
+    app.config['SWAGGER'] = {
+        'title': 'YogaFuture Nutrition & Asana API',
+        'uiversion': 3,
+        'securityDefinitions': {
+            'Bearer': {
+                'type': 'apiKey',
+                'name': 'Authorization',
+                'in': 'header',
+                'description': 'Введите токен в формате: Bearer <ваш_JWT_токен>'
+            }
+        }
+    }
+    Swagger(app)
+
     # Тестовый эндпоинт для проверки работы API
     @app.route('/api/health', methods=['GET'])
     def health_check():
@@ -34,5 +51,19 @@ def create_app():
             "status": "ok",
             "message": "YogaFuture API is running"
         }), 200
+        
+    
+    # Регистрация модулей API (Blueprints)
+    from app.api.auth import auth_bp
+    from app.api.profile import profile_bp
+    from app.api.tracker import tracker_bp
+    from app.api.recommendations import recommendations_bp
 
+    app.register_blueprint(auth_bp)
+    app.register_blueprint(profile_bp)
+    app.register_blueprint(tracker_bp)
+    app.register_blueprint(recommendations_bp)
+
+    # Импортируем модели для регистрации в SQLAlchemy
+    from app import models
     return app
