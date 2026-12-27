@@ -10,30 +10,31 @@ recommendations_bp = Blueprint('recommendations', __name__, url_prefix='/api/rec
 @recommendations_bp.route('/daily', methods=['GET'])
 @jwt_required()
 def get_daily_recommendations():
-        """ Получить персональные рекомендации по питанию и асанам на день
-        ---
-        tags:
-        - Recommendations
-        security:
-        - Bearer: []
-        parameters:
-        - name: meal_type
-            in: query
-            type: string
-            required: false
-            description: Фильтр по приему пищи (breakfast, lunch, dinner)
-        responses:
-        200:
-            description: Список рекомендованных блюд и безопасных асан
-        400:
-            description: Не заполнен профиль пользователя
-        """
+    """
+    Персональные рекомендации по питанию и асанам на день
+    ---
+    tags:
+      - Recommendations
+    security:
+      - Bearer: []
+    parameters:
+      - name: meal_type
+        in: query
+        type: string
+        required: false
+        description: Фильтр по приему пищи (breakfast, lunch, dinner)
+    responses:
+      200:
+        description: Список рекомендованных блюд и безопасных асан
+      400:
+        description: Не заполнен профиль пользователя
+    """
+    user_id = int(get_jwt_identity())
 
-        user_id = int(get_jwt_identity())
-        user = User.query.get_or_404(user_id)
+    user = User.query.get_or_404(user_id)
 
-        if not user.daily_calorie_target:
-            return jsonify({'error': 'Сначала заполните параметры тела в профиле для расчета нормы калорий'}), 400
+    if not user.daily_calorie_target:
+        return jsonify({'error': 'Сначала заполните параметры тела в профиле для расчета нормы калорий'}), 400
 
         # Смотрим, сколько уже съедено сегодня
         today_log = DailyLog.query.filter_by(user_id=user_id, log_date=date.today()).first()
