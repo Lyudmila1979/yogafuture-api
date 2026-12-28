@@ -4,7 +4,7 @@ from app import create_app, db
 from app.models import Asana
 
 # Путь к вашему локальному файлу asanas-data.json
-ASANAS_JSON_PATH = r"C:\Users\Lyudm\OneDrive\Рабочий стол\Сайт ЙОГА\asanas-data.json"
+ASANAS_JSON_PATH = "asanas-data.json"
 
 def detect_goal(text: str) -> str:
     text = text.lower()
