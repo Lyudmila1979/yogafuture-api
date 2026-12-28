@@ -4,6 +4,10 @@
 
 Разработан в качестве отдельного API-модуля для интеграции с платформой [yogafuture.ru](https://yogafuture.ru).
 
+## Связанные проекты
+
+* **Frontend (клиентская часть и интерфейс трекера):** [Lyudmila1979/yogafuture-si](https://github.com/Lyudmila1979/yogafuture-site)
+
 ## Стек технологий
 
 * **Backend:** Python 3.14, Flask (Application Factory, Blueprints)
@@ -19,8 +23,6 @@
 * `app/services/calculator.py` — расчет BMR, TDEE и КБЖУ по формуле Миффлина — Сан Жеора с безопасным порогом калорийности.
 * `app/services/recommender.py` — алгоритм подбора блюд под остаток дневных калорий и фильтрация асан по целям и медицинским ограничениям.
 * `app/models.py` — реляционная схема БД (`User`, `DailyLog`, `Meal`, `Asana`).
-
-
 
 ## Документация API (Swagger UI)
 
@@ -44,7 +46,7 @@
    ```bash
    python run.py
    ```
-5. Интерактивная документация Swagger UI доступна по адресу: `http://127.0.0`
+5. Интерактивная документация Swagger UI доступна по адресу: `http://127.0.0.1:5000/apidocs/`
 
 ## Запуск автотестов
 
