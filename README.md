@@ -2,11 +2,12 @@
 
 Персональный бэкенд-сервис для трекинга дневной калорийности, прогресса веса и умного подбора рациона (из 30-дневного йога-меню) и комплекса асан с учетом антропометрии, целей и противопоказаний пользователя.
 
-Разработан в качестве отдельного API-модуля для интеграции с платформой [yogafuture.ru](https://yogafuture.ru).
+Разработан в качестве отдельного API-модуля и интегрирован в продакшн на платформе [yogafuture.ru](https://yogafuture.ru).
 
-## Связанные проекты
+## Живое демо и связанные проекты
 
-* **Frontend (клиентская часть и интерфейс трекера):** [Lyudmila1979/yogafuture-si](https://github.com/Lyudmila1979/yogafuture-site)
+* **Работающий сервис в продакшне:** [yogafuture.ru/tracker](https://yogafuture.ru)
+* **Frontend (клиентская часть и интерфейс трекера):** [Lyudmila1979/yogafuture-site](https://github.com/Lyudmila1979/yogafuture-site)
 
 ## Стек технологий
 
@@ -14,6 +15,7 @@
 * **База данных и ORM:** SQLAlchemy, Flask-Migrate (Alembic), SQLite / PostgreSQL
 * **Аутентификация:** JWT (Flask-JWT-Extended), хеширование паролей (Werkzeug)
 * **Документация и тестирование:** Swagger UI (Flasgger), Pytest
+* **Деплой и сервер:** Linux, Apache CGI / WSGI, Virtualenv
 
 ## Архитектура проекта
 
